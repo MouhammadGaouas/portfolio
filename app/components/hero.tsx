@@ -1,4 +1,4 @@
-import { CodeTabs } from "./code-tabs";
+import { ArchitectureWidget } from "./architecture-widget";
 
 export function Hero() {
   return (
@@ -73,7 +73,7 @@ export function Hero() {
         </div>
 
         <div className="lg:col-span-5">
-          <CodeTabs />
+          <ArchitectureWidget />
         </div>
       </div>
     </section>

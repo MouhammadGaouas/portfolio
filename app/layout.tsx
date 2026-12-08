@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-[1024px] bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-theme-switch ease-theme-switch">
+      <body className="m-0 p-0 min-h-[1024px] bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased transition-colors duration-theme-switch ease-theme-switch">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

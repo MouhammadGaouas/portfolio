@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Architecture Widget</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'electric-blue': '#3B82F6',
+        'accent': '#3B82F6',
+        'on-accent': '#09090B',
+        'success': '#22C55E',
+        'on-success': '#09090B',
+        'light-background': '#FAFAFA',
+        'light-on-background': '#18181B',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#18181B',
+        'light-surface-subtle': '#F4F4F5',
+        'light-on-surface-subtle': '#52525B',
+        'light-on-surface-muted': '#71717A',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDF0FF',
+        'light-on-primary-container': '#002E6A',
+        'light-outline': '#E4E4E7',
+        'light-outline-subtle': '#F4F4F5',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#111318',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-subtle': '#181B22',
+        'dark-on-surface-subtle': '#D4D4D8',
+        'dark-on-surface-muted': '#A1A1AA',
+        'dark-primary': '#3B82F6',
+        'dark-on-primary': '#09090B',
+        'dark-primary-container': '#002E6A',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-outline': '#27272A',
+        'dark-outline-subtle': '#1E2028',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-xs': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'theme-switch': '200ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'theme-switch': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'theme-switch': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes archFlow {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+    .arch-flow {
+      animation: archFlow 2.2s linear infinite;
+    }
+    .arch-flow-delay {
+      animation-delay: -1.1s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-transparent font-body antialiased m-0 p-0">
+  <div class="w-full rounded-md bg-dark-background border border-dark-outline overflow-hidden">
+    <!-- Top Engineering Tool Bar -->
+    <div class="px-gutter-md py-gutter-sm border-b border-dark-outline bg-dark-surface flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-electric-blue" aria-hidden="true"></span>
+        <span class="font-mono text-mono-xs text-dark-on-surface tracking-wider uppercase">System Architecture</span>
+      </div>
+      <span class="font-mono text-mono-xs text-dark-on-surface-muted">Interactive · Select node</span>
+    </div>
+
+    <!-- Architecture Canvas -->
+    <div class="relative p-gutter-md bg-dark-background">
+      <svg viewBox="0 0 440 296" class="w-full h-auto block select-none" role="img" aria-label="Software architecture diagram connecting Frontend, Backend, Database, and Machine Learning">
+        <defs>
+          <radialGradient id="node-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+
+        <!-- Subtle Engineering Dot Grid -->
+        <pattern id="arch-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="#27272A"></circle>
+        </pattern>
+        <rect width="440" height="296" fill="url(#arch-grid)" opacity="0.7"></rect>
+
+        <!-- Connection Paths (Base) -->
+        <path d="M 220 74 L 220 120" stroke="#27272A" stroke-width="1.5" fill="none"></path>
+        <path d="M 176 184 C 176 206, 108 198, 108 222" stroke="#27272A" stroke-width="1.5" fill="none"></path>
+        <path d="M 264 184 C 264 206, 332 198, 332 222" stroke="#27272A" stroke-width="1.5" fill="none"></path>
+
+        <!-- Animated Electric Blue Flow Lines -->
+        <path d="M 220 74 L 220 120" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 14" fill="none" class="arch-flow"></path>
+        <path d="M 176 184 C 176 206, 108 198, 108 222" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 14" fill="none" class="arch-flow"></path>
+        <path d="M 264 184 C 264 206, 332 198, 332 222" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 14" fill="none" class="arch-flow arch-flow-delay"></path>
+
+        <!-- Glowing Connection Points -->
+        <circle cx="220" cy="74" r="7" fill="url(#node-glow)"></circle>
+        <circle cx="220" cy="74" r="3" fill="#3B82F6"></circle>
+        <circle cx="220" cy="120" r="7" fill="url(#node-glow)"></circle>
+        <circle cx="220" cy="120" r="3" fill="#3B82F6"></circle>
+        <circle cx="176" cy="184" r="6" fill="url(#node-glow)"></circle>
+        <circle cx="176" cy="184" r="2.5" fill="#3B82F6"></circle>
+        <circle cx="264" cy="184" r="6" fill="url(#node-glow)"></circle>
+        <circle cx="264" cy="184" r="2.5" fill="#3B82F6"></circle>
+        <circle cx="108" cy="222" r="7" fill="url(#node-glow)"></circle>
+        <circle cx="108" cy="222" r="3" fill="#3B82F6"></circle>
+        <circle cx="332" cy="222" r="7" fill="url(#node-glow)"></circle>
+        <circle cx="332" cy="222" r="3" fill="#3B82F6"></circle>
+
+        <!-- Node 1: Frontend -->
+        <g class="arch-node cursor-pointer" data-arch-node="frontend" tabindex="0" role="button" aria-label="Frontend: React and Next.js">
+          <rect x="116" y="14" width="208" height="60" rx="8" fill="#111318" stroke="#3B82F6" stroke-width="1.25" class="arch-node-box"></rect>
+          <text x="132" y="36" fill="#3B82F6" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.6">FRONTEND</text>
+          <text x="132" y="56" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="13" font-weight="600">React / Next.js</text>
+          <circle cx="304" cy="34" r="3" fill="#22C55E"></circle>
+        </g>
+
+        <!-- Node 2: Backend -->
+        <g class="arch-node cursor-pointer" data-arch-node="backend" tabindex="0" role="button" aria-label="Backend: Node.js and FastAPI">
+          <rect x="116" y="120" width="208" height="64" rx="8" fill="#111318" stroke="#27272A" stroke-width="1.25" class="arch-node-box"></rect>
+          <text x="132" y="142" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.6">BACKEND</text>
+          <text x="132" y="163" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="13" font-weight="600">Node.js / FastAPI</text>
+          <text x="276" y="142" fill="#3B82F6" font-family="JetBrains Mono, monospace" font-size="9">REST</text>
+        </g>
+
+        <!-- Node 3: Database -->
+        <g class="arch-node cursor-pointer" data-arch-node="database" tabindex="0" role="button" aria-label="Database: PostgreSQL">
+          <rect x="16" y="222" width="184" height="60" rx="8" fill="#111318" stroke="#27272A" stroke-width="1.25" class="arch-node-box"></rect>
+          <text x="32" y="244" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.6">DATABASE</text>
+          <text x="32" y="264" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="13" font-weight="600">PostgreSQL</text>
+        </g>
+
+        <!-- Node 4: Machine Learning -->
+        <g class="arch-node cursor-pointer" data-arch-node="ml" tabindex="0" role="button" aria-label="Machine Learning: Python and Scikit-learn">
+          <rect x="240" y="222" width="184" height="60" rx="8" fill="#111318" stroke="#27272A" stroke-width="1.25" class="arch-node-box"></rect>
+          <text x="256" y="244" fill="#A1A1AA" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" letter-spacing="0.6">MACHINE LEARNING</text>
+          <text x="256" y="264" fill="#FAFAFA" font-family="Inter, sans-serif" font-size="13" font-weight="600">Python / Scikit-learn</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Interactive Inspector Footer -->
+    <div class="px-gutter-md py-gutter-sm border-t border-dark-outline bg-dark-surface flex items-center justify-between gap-gutter-sm">
+      <span id="arch-inspector-text" class="font-mono text-mono-xs text-dark-on-surface-muted">Frontend: Type-safe React &amp; Next.js interface layer</span>
+      <span id="arch-protocol-tag" class="font-mono text-mono-xs text-electric-blue shrink-0">HTTPS / JSON</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const archNodes = document.querySelectorAll('.arch-node');
+      const archInspector = document.getElementById('arch-inspector-text');
+      const archProtocol = document.getElementById('arch-protocol-tag');
+      const archMeta = {
+        frontend: {
+          text: 'Frontend: Type-safe React & Next.js interface layer',
+          protocol: 'HTTPS / JSON'
+        },
+        backend: {
+          text: 'Backend: Node.js & FastAPI orchestration & REST services',
+          protocol: 'REST / RPC'
+        },
+        database: {
+          text: 'Database: PostgreSQL relational storage & indexed queries',
+          protocol: 'TCP / SQL'
+        },
+        ml: {
+          text: 'Machine Learning: Python & Scikit-learn inference pipelines',
+          protocol: 'FASTAPI / ML'
+        }
+      };
+
+      function selectArchNode(targetNode) {
+        const key = targetNode.getAttribute('data-arch-node');
+        archNodes.forEach(function (node) {
+          const box = node.querySelector('.arch-node-box');
+          const label = node.querySelector('text');
+          const active = node === targetNode;
+          if (box) box.setAttribute('stroke', active ? '#3B82F6' : '#27272A');
+          if (label) label.setAttribute('fill', active ? '#3B82F6' : '#A1A1AA');
+        });
+        if (archMeta[key]) {
+          if (archInspector) archInspector.textContent = archMeta[key].text;
+          if (archProtocol) archProtocol.textContent = archMeta[key].protocol;
+        }
+      }
+
+      archNodes.forEach(function (node) {
+        node.addEventListener('click', function () { selectArchNode(node); });
+        node.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectArchNode(node);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
